@@ -35,7 +35,7 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: elixir scripts/validate_conventional_commit.exs "$PR_TITLE"
 
-      - name: Protect release-owned files
+      - name: Protect release-owned versions and files
         if: github.event_name == 'pull_request'
         shell: bash
         env:
@@ -49,18 +49,24 @@ jobs:
             exit 0
           fi
 
-          release_owned=(
+          versioned_manifests=(
             package.json
             plugin.json
             .claude-plugin/plugin.json
             .cursor-plugin/plugin.json
             .codex-plugin/plugin.json
             .grok-plugin/plugin.json
-            .release-please-manifest.json
-            CHANGELOG.md
           )
 
-          changed="$(git diff --name-only "$BASE_SHA"...HEAD -- "${release_owned[@]}")"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD -- .release-please-manifest.json CHANGELOG.md)"
+          for path in "${versioned_manifests[@]}"; do
+            if ! base_version="$(git show "$BASE_SHA:$path" | jq -er '.version | strings')" ||
+               ! head_version="$(jq -er '.version | strings' "$path")" ||
+               [[ "$base_version" != "$head_version" ]]; then
+              changed="${changed}${changed:+$'\n'}$path"
+            fi
+          done
+
           if [ -z "$changed" ]; then
             exit 0
           fi
@@ -72,14 +78,14 @@ jobs:
             exit 0
           fi
 
-          echo "Release-owned files can change only in the Release Please pull request:"
+          echo "Release-owned versions and files can change only in the Release Please pull request:"
           echo "$changed"
           exit 1
 
       - name: Validate repository
         run: elixir scripts/validate_release.exs
 
-      - name: Validate single Jido package
+      - name: Validate Jido and Elixir packages
         run: elixir scripts/validate_jido_package.exs
 
       - name: Test release changelog parser
