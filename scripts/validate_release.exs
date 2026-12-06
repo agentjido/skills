@@ -3,24 +3,17 @@ Code.require_file("release_changelog.exs", __DIR__)
 defmodule Kata.ReleaseValidator do
   @root Path.expand("..", __DIR__)
   @description "Agent Skills for Elixir development and Jido v3+ agents."
-  @plugin_schema "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
   @semver ~r/^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
   @identifier ~r/^[a-z0-9]+(?:-[a-z0-9]+)*$/
   @allowed_frontmatter ~w(name description license compatibility metadata allowed-tools)
   @required_metadata ~w(schema subject practice object profile authority consumes produces)
-  @versioned_manifests ~w(
-    package.json
+  @plugin_manifests ~w(
     plugin.json
+    .agents/plugins/marketplace.json
     .claude-plugin/plugin.json
-    .cursor-plugin/plugin.json
+    .claude-plugin/marketplace.json
     .codex-plugin/plugin.json
-    .grok-plugin/plugin.json
-  )
-  @release_please_extra_files ~w(
-    plugin.json
-    .claude-plugin/plugin.json
     .cursor-plugin/plugin.json
-    .codex-plugin/plugin.json
     .grok-plugin/plugin.json
   )
   @release_please_exclude_paths ~w(.github/ docs/ dojo/ scripts/)
@@ -67,7 +60,7 @@ defmodule Kata.ReleaseValidator do
       [] ->
         version = version!()
         skill_count = @root |> Path.join("skills/*/SKILL.md") |> Path.wildcard() |> length()
-        IO.puts("Validated Jido Work System #{version}: #{skill_count} skills")
+        IO.puts("Validated AgentJido Skills #{version}: #{skill_count} skills")
         if options[:tag], do: IO.puts("Validated release tag: #{options[:tag]}")
         :ok
 
@@ -95,7 +88,7 @@ defmodule Kata.ReleaseValidator do
       is_nil(tag) or tag == "v#{version}",
       "tag #{inspect(tag)} does not match package.json version #{inspect(version)}"
     )
-    |> validate_manifests(version)
+    |> validate_package()
     |> validate_release_please(version)
     |> validate_changelog(version)
     |> validate_required_files()
@@ -134,15 +127,6 @@ defmodule Kata.ReleaseValidator do
          {:ok, config} <- decode_json("release-please-config.json") do
       package = get_in(config, ["packages", "."]) || %{}
 
-      extra_files =
-        package
-        |> Map.get("extra-files", [])
-        |> Enum.filter(fn file ->
-          is_map(file) and file["type"] == "json" and file["jsonpath"] == "$.version"
-        end)
-        |> Enum.map(& &1["path"])
-        |> Enum.sort()
-
       exclude_paths = package |> Map.get("exclude-paths", []) |> Enum.sort()
 
       errors
@@ -164,8 +148,8 @@ defmodule Kata.ReleaseValidator do
         "release-please: release tags must use the v prefix"
       )
       |> require(
-        extra_files == Enum.sort(@release_please_extra_files),
-        "release-please: extra version files are incomplete"
+        Map.get(package, "extra-files", []) == [],
+        "release-please: plugin version files must be absent"
       )
       |> require(
         exclude_paths == Enum.sort(@release_please_exclude_paths),
@@ -176,37 +160,29 @@ defmodule Kata.ReleaseValidator do
     end
   end
 
-  defp validate_manifests(errors, version) do
-    errors =
-      Enum.reduce(@versioned_manifests, errors, fn path, acc ->
-        case decode_json(path) do
-          {:ok, manifest} ->
-            acc
-            |> require(manifest["name"] == "kata", "#{path}: name must be kata")
-            |> require(manifest["version"] == version, "#{path}: version must be #{version}")
-            |> require(
-              manifest["description"] == @description,
-              "#{path}: description is inconsistent"
-            )
-
-          {:error, reason} ->
-            ["#{path}: invalid JSON: #{reason}" | acc]
-        end
-      end)
-
+  defp validate_package(errors) do
     package = json!("package.json")
-    plugin = json!("plugin.json")
-    marketplace = json!(".claude-plugin/marketplace.json")
-    plugins = marketplace["plugins"] || []
 
-    errors
-    |> require(package["private"] == true, "package.json: private must remain true")
-    |> require(plugin["$schema"] == @plugin_schema, "plugin.json: portable schema is missing")
-    |> require(plugin["license"] == "Apache-2.0", "plugin.json: license must be Apache-2.0")
-    |> require(
-      length(plugins) == 1 and hd(plugins)["description"] == @description,
-      ".claude-plugin/marketplace.json: description is inconsistent"
-    )
+    errors =
+      errors
+      |> require(package["name"] == "kata", "package.json: name must be kata")
+      |> require(
+        package["description"] == @description,
+        "package.json: description is inconsistent"
+      )
+      |> require(package["private"] == true, "package.json: private must remain true")
+      |> require(
+        not Map.has_key?(package, "pi"),
+        "package.json: Pi plugin metadata must be absent"
+      )
+
+    Enum.reduce(@plugin_manifests, errors, fn path, acc ->
+      require(
+        acc,
+        not File.exists?(Path.join(@root, path)),
+        "#{path}: plugin manifest must be absent"
+      )
+    end)
   end
 
   defp validate_required_files(errors) do

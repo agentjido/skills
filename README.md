@@ -1,3 +1,5 @@
+<img src="assets/jido-work-system-logo-v1.png" alt="AgentJido Skills logo" width="96">
+
 # AgentJido Skills
 
 Beta Agent Skills for Elixir development and Jido v3+ agents.

@@ -1,4 +1,4 @@
-# Releasing the Jido Work System
+# Releasing AgentJido Skills
 
 Status: Current
 
@@ -11,13 +11,12 @@ maintainer authority.
 ## Release contract
 
 - `package.json` contains the canonical semantic version.
-- The other five versioned manifests must match `package.json`.
 - `.release-please-manifest.json` must match `package.json`.
 - `CHANGELOG.md` must have a dated section for that version.
 - A release tag is `v<version>`.
 - Release Please creates the tag and GitHub Release from the reviewed release
   pull request only after validation passes.
-- Kata does not publish an npm package or another registry artifact.
+- Install the skills from GitHub with `npx skills`.
 - Dojo is an internal support tool. It has separate maintenance automation. It
   is not a release gate, release artifact, version source, or release-notes
   source.
@@ -31,8 +30,8 @@ check. A push does not run Release Please or create a release pull request.
 When a maintainer approves release preparation, run the `Validate and Release`
 workflow with the manual dispatch control. The workflow runs the same checks.
 It then reads Conventional Commits and creates or updates one release pull
-request. That pull request updates `package.json`, the other five versioned
-manifests, `.release-please-manifest.json`, and `CHANGELOG.md`.
+request. That pull request updates `package.json`,
+`.release-please-manifest.json`, and `CHANGELOG.md`.
 
 A maintainer must review and merge the release pull request. That merge starts
 the validation checks on `main`, but it does not publish the release. Run the
@@ -45,8 +44,8 @@ normal process. The workflow must own both results so that they identify the
 checked release commit.
 
 1. Review the proposed version and changelog.
-2. Confirm that all six public version files and the Release Please manifest
-   use the same version.
+2. Confirm that `package.json`, the Release Please manifest, and the
+   changelog use the same version.
 3. Preserve the generated release pull request body. Release Please parses it
    after merge to identify the version and create the tag and GitHub Release.
    Put detailed release notes in `CHANGELOG.md`; do not replace the pull
