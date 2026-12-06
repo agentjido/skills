@@ -1,7 +1,7 @@
 {
   "name": "kata",
   "version": "0.6.0",
-  "description": "A work system for useful AI work and guided practice with Jido and Tutor.",
+  "description": "Agent Skills for Elixir development and Jido v3+ agents.",
   "author": {
     "name": "Jidoka Labs and licensed contributors",
     "url": "https://jidokahq.com"

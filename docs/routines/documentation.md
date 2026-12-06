@@ -41,7 +41,8 @@ this routine.
 3. Compare current-state and completed-plan claims with direct repository
    evidence. Treat a plan as intent, not proof.
 4. Confirm that root and package guides describe the public `$jido` and
-   `$tutor` commands and keep their internal methods private to each package.
+   `$elixir` commands and keep their internal methods in the applicable
+   package.
 5. Confirm that `docs/routines/README.md` indexes every routine file and does
    not treat results or extension providers as routine definitions.
 

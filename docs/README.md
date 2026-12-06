@@ -2,9 +2,9 @@
 
 ## Start here
 
-1. [Install Jido](guides/installation.md) with `npx skills`.
-2. [Install and give Jido a task](../README.md#install).
-3. [Inspect the Jido package](../skills/README.md).
+1. [Install the beta skills](guides/installation.md) with `npx skills`.
+2. [Try Jido or Elixir](../README.md#install).
+3. [Inspect the skill packages](../skills/README.md).
 
 See [host compatibility](reference/host-compatibility.md) for advanced install
 options. The sections below contain project and maintenance records.
@@ -12,25 +12,13 @@ options. The sections below contain project and maintenance records.
 Use the [Docs Kata rules](AGENTS.md) for documentation changes. The
 [inbox and intake log](inbox/README.md) record source material.
 
-Last reviewed: 2026-11-09 (Jido and Tutor sibling skills; dated records retained)
+Last reviewed: 2026-12-06
 
 ## Current state
 
-- [`jido`](../skills/jido/SKILL.md) owns work routing, authority, continuation,
-  and final integration.
-- [`tutor`](../skills/tutor/SKILL.md) is the explicit WorkTutor entry point for
-  explanation, practice, feedback, and learning resources.
-- Seven normal internal Katas own understanding, shaping, leadership, work,
-  verification, improvement, and Git delivery. Dojo is an eighth,
-  explicit-only internal Kata.
-- Detailed methods and license notices are internal Jido support files. They
-  are not separate commands.
-- [Local routines](routines/README.md) define repository maintenance work that
-  Jido can inspect, validate, or run. Routine files do not grant authority.
-- Dojo has a current suite adapter for
-  [the `kata-docs` setup route](../dojo/suites/setup.exs) and preserves a
-  historical Neckbeard adapter. The other live-suite work remains pending. Dojo
-  is opt-in and runs only after an explicit request.
+- [`jido`](../skills/jido/SKILL.md) builds and runs Jido v3+ agents.
+- [`elixir`](../skills/elixir/SKILL.md) writes, verifies, and maintains Elixir.
+- Dojo and evals remain repository tools for explicit evaluation work.
 
 ## Documents kept at fixed paths
 
@@ -44,6 +32,10 @@ that a document has been verified.
 
 ## Active work
 
+- [Jido v3 skill plan](plans/2026-12-06-jido-v3-skill-plan.md) records the
+  core guides and local doctor, with the next checks and recipes in order.
+- [Elixir skill plan](plans/2026-12-06-elixir-skill-plan.md) proposes the
+  method library, first-use experience, and optional Usage Rules setup.
 - [Public 1.0 release plan](plans/2026-11-04-1504-idea-public-1-0-release-plan.md):
   product and implementation contract for legal, package, release, directory,
   README, and launch preparation.
@@ -59,7 +51,7 @@ that a document has been verified.
 
 The [single-command consolidation plan](plans/2026-11-09-jido-single-command-consolidation-plan.md)
 records the internal Jido consolidation. Its one-public-skill surface is
-superseded by the current Jido and Tutor sibling packages. The older
+superseded by the current skill packages. The older
 [skill library architecture](plans/skill-library-architecture.md) is retained
 as the source for the work-system contracts that the internal Katas preserve.
 

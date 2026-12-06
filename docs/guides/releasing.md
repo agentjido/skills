@@ -126,8 +126,8 @@ on it.
 
 After the GitHub Release exists:
 
-1. Confirm that `npx skills add agentjido/skills --list` finds `jido` and
-   `tutor`, with no former public `kata-*` packages.
+1. Confirm that `npx skills add agentjido/skills --list` lists exactly
+   `jido` and `elixir`.
 2. Inspect [the skills.sh page](https://www.skills.sh/agentjido/skills).
 3. If the page is stale, collect the current revision, expected package names,
    stale names, and installer result.

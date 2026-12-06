@@ -1,51 +1,26 @@
-# Jido Work System skills
+# AgentJido skill packages
 
-This directory contains two discoverable Agent Skills:
+| Public skill | Entry point |
+| --- | --- |
+| Jido v3+ development | [`jido/SKILL.md`](jido/SKILL.md) |
+| Elixir development and maintenance | [`elixir/SKILL.md`](elixir/SKILL.md) |
 
-```text
-skills/jido/SKILL.md
-skills/tutor/SKILL.md
-```
-
-Invoke it with `$jido` and a normal-language goal. Jido routes work through
-internal Kata contracts below `skills/jido/references/katas/`. Detailed methods
-and their required source notices are below
-`skills/jido/references/methods/`.
-
-Internal Katas and methods are not separate Agent Skills or public commands.
-Invoke Tutor with `$tutor` for guided learning. Its internal commands, lessons,
-and concepts are not separate Agent Skills. Do not add another public package
-without a new product and library decision.
-
-## Package layout
-
-```text
-skills/jido/
-├── SKILL.md
-├── agents/
-└── references/
-    ├── katas/
-    └── methods/
-skills/tutor/
-├── SKILL.md
-└── references/
-    ├── commands/
-    └── learning/
-```
-
-Read `SKILL.md` first. It owns routing, authority, continuation, and final
-integration. Read one Kata only after routing selects it. Read one detailed
-method only when that Kata selects its branch.
+Each entry point owns activation, authority, workflow, and verification.
+Publish its supporting files in the same package. The Jido package includes
+guides for [core primitives](jido/references/system.md), a
+[package index](jido/references/packages.md), and a
+[local installation check](jido/references/doctor.md).
 
 ## Checks
 
-From the repository root:
+Run from the repository root:
 
 ```sh
 elixir scripts/validate_release.exs
+elixir scripts/validate_jido_package.exs
 elixir skills/catalog.exs --check
 ```
 
-The release check requires exactly the Jido and Tutor public packages,
-validates their frontmatter and links, and checks the preserved license
-notices.
+Run the [counter](jido/examples/counter/README.md) and
+[ticket triage](jido/examples/triage/README.md) ExUnit checks in an isolated
+Mix project.

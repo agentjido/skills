@@ -2,7 +2,7 @@
 
 Status: Reference; host-specific runtime checks remain limited
 
-Last reviewed: 2026-11-09
+Last reviewed: 2026-12-06
 
 Use [the installation guide](../guides/installation.md) first. It uses
 `npx skills`, the main install path.
@@ -13,13 +13,14 @@ The repository contains two public Agent Skills:
 
 ```text
 skills/jido/SKILL.md
-skills/tutor/SKILL.md
+skills/elixir/SKILL.md
 ```
 
-Internal Kata contracts and detailed methods are support files below that
-package. Internal Tutor commands and learning content are support files below
-the Tutor package. A host must not expose these internal files as separate
-commands.
+A host discovers the top-level skill manifests. Each skill loads its
+references and examples as needed.
+
+The beta install was checked with `skills` 1.10.1 from a local checkout.
+It listed and copied both skills into a Codex project.
 
 ## Grok Build CLI
 
@@ -43,8 +44,8 @@ grok plugin install agentjido/skills --trust
 grok plugin enable kata
 ```
 
-Start a new session and select `jido`. Native loading has not been checked for
-this revision.
+Start a new session and select `jido` or `elixir`. Native loading has not
+been checked for this revision.
 
 ## Pi
 
@@ -61,16 +62,16 @@ pi install -l git:github.com/agentjido/skills
 ```
 
 Omit `-l` for a user-wide install. Start a new Pi session and ask it to use
-`jido`. Pi runtime behavior has not been checked for this revision.
+`jido` or `elixir`. Pi runtime behavior has not been checked for this revision.
 
 ## Package structure
 
 ```text
 skills/jido/SKILL.md             Public Agent Skill
-skills/jido/references/katas/    Internal work contracts
-skills/jido/references/methods/  Detailed methods and license notices
-skills/tutor/SKILL.md            Public WorkTutor learning skill
-skills/tutor/references/         Internal learning commands and content
+skills/jido/references/          Jido v3+ guides and package index
+skills/jido/examples/            Runnable Jido examples
+skills/elixir/SKILL.md           Public Agent Skill
+skills/elixir/references/        Elixir methods and package guidance
 skills/README.md                 Package and maintenance guide
 skills/catalog.exs               Optional local package view
 plugin.json                      Portable plugin metadata
