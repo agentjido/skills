@@ -2,6 +2,7 @@
 name: jido
 description: "Build, run, test, and maintain agents and systems with Jido v3 or later in Elixir. Use for agent definitions in DSL, Map, or JSON, Actions, Signals, Flows, supervised execution, and local installation checks with Jido doctor."
 metadata:
+  version: "0.8.0"
   schema: kata.skill/v1
   subject: software-engineering
   practice: build
