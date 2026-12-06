@@ -1,18 +1,15 @@
-# Working on Kata
+# Working on AgentJido Skills
 
 - Use ASD-STE100 Simplified Technical English.
 - Publish two skills under `skills/`. Use `jido` for Jido v3+ agent
   development and `elixir` for Elixir development and maintenance.
 - Mark Elixir skills with `metadata: {language: elixir}`. No language marker means language-agnostic.
-- Keep the plugin small. Add a skill when an actual task shows a need.
+- Distribute the skills with `npx skills`. Keep each skill small.
 - Keep each skill self-contained in `skills/<name>/SKILL.md`.
 - Keep author attribution in README.md, not in SKILL.md files. Preserve required license files.
 - Use standard `name` and `description` frontmatter. Match the name to its directory.
 - Use host-neutral instructions. Do not require a specific tool API or another
-  installed skill. An approved dispatcher can route to sibling packages bundled
-  in the same plugin when it verifies each target and has a self-contained
-  fallback.
-- Keep the name, version, and description consistent across plugin manifests.
+  installed skill.
 - Do not add install tests, release automation, or distribution tooling unless requested.
 - Treat `dojo/` as preserved, opt-in evaluation tooling. Do not run commands
   from `dojo/`, use its catalog, run its tests, inspect its saved evaluations,

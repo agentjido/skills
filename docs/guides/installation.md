@@ -58,7 +58,8 @@ To select a host in the command:
 npx skills add agentjido/skills --agent codex
 ```
 
-Use `--agent claude-code` or `--agent cursor` for those hosts.
+Use `--agent claude-code` for Claude Code or `--agent antigravity` for
+Antigravity.
 
 To install from a local checkout, replace `/path/to/agentjido-skills` with
 its path:
@@ -67,6 +68,5 @@ its path:
 npx skills add /path/to/agentjido-skills
 ```
 
-See [host compatibility](../reference/host-compatibility.md) for alternative
-host instructions, package structure, and known verification limits. Included
-plugin manifests do not establish tested runtime support for each host.
+See [package details](../reference/host-compatibility.md) for the skill
+layout and verification details.
