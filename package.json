@@ -1,6 +1,6 @@
 {
   "name": "kata",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "description": "Agent Skills for Elixir development and Jido v3+ agents.",
   "author": {
     "name": "Jidoka Labs and licensed contributors",
