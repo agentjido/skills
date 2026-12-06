@@ -2,7 +2,7 @@
 name: elixir
 description: "Understand, write, test, and maintain Elixir code. Start with a plain-language goal for project orientation, debugging, test coverage, optional Usage Rules setup, OTP design, or package work. Accepts read-only requests."
 metadata:
-  version: "0.5.0"
+  version: "0.8.0"
   kata-argument-hint: "[goal]"
   schema: kata.skill/v1
   subject: software-engineering

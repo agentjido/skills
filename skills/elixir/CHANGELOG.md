@@ -1,5 +1,9 @@
 # Elixir skill changelog
 
+## 0.8.0 — 2026-12-06
+
+- Use the same release version as the AgentJido package and the Jido skill.
+
 ## 0.5.0 — 2026-12-06
 
 - Start with [`$elixir <goal>`](SKILL.md) or
