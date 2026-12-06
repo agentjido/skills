@@ -1,29 +1,28 @@
-# Install Jido and Tutor
+# Install the skills
 
 Status: Current
 
-Last reviewed: 2026-11-09
+Last reviewed: 2026-12-06
 
 ## 1. Install the skills
 
-Use a terminal with Node.js and npm available. Open the workspace where you
-want to use Jido, then run:
+Use a terminal with Node.js and npm available. From the project where you want
+to use the beta skills, run:
 
 ```sh
 npx skills add agentjido/skills
 ```
 
-Select your agent host when prompted. Install `jido` for general work and
-`tutor` for guided learning. They are the two public Agent Skills in this
-package.
+Select your agent host when prompted. Choose `jido` for Jido v3+ agent
+development and `elixir` to write, verify, and maintain Elixir code. You can
+install both or select one with `--skill jido` or `--skill elixir`.
 
 ## Review the trust boundary
 
 Skills are agent instructions and can include scripts or supporting files.
 Treat an installed skill pack like installed software:
 
-1. Review `skills/jido/SKILL.md`, `skills/tutor/SKILL.md`, and their support
-   files.
+1. Review the `SKILL.md` and support files for each skill you install.
 2. Use a reviewed release or source revision for team deployment.
 3. Confirm the requested file, command, network, and account access before use.
 4. Require explicit approval for writes, publication, deletion, purchases, or
@@ -31,29 +30,25 @@ Treat an installed skill pack like installed software:
 5. Review each private or third-party skill before you install or enable it.
    Jido does not validate skills supplied outside this package.
 
-Jido has no hosted service, MCP server, or required network connection. A host,
-model provider, installer, or tool can have its own data and network behavior.
-Review those systems separately.
-
-Jido uses the skills that the host exposes for the current session. Install a
-private or team skill through the host's normal user or project skill location.
-Jido does not keep a separate skill registry or scan the filesystem for skills.
+The skills run in your agent host. Network access depends on your host, the
+installer, and the tools you ask the agent to use.
 
 ## 2. Start an agent session
 
-Start a new session if your host requires it. Ask the agent to confirm that
-`jido` and `tutor` are available. Skill invocation syntax depends on the host.
+Start a new session after installation. Skill invocation syntax depends on
+the host. The examples below use Codex syntax.
 
-## 3. Give Jido a goal
+## 3. Try a skill
 
 Provide the source material and the result you need. For example:
 
 ```text
-$jido turn these source notes into a decision brief and check its claims
+$jido build a Jido v3 counter agent in the DSL and verify it under supervision
+$elixir help
+$elixir raise test coverage for Billing
 ```
 
-The internal Katas are not separate commands. State the result that you need in
-the `$jido` request.
+State the result and any limits in the request. Add `read only` for a report.
 
 ## Other install options
 
@@ -65,10 +60,11 @@ npx skills add agentjido/skills --agent codex
 
 Use `--agent claude-code` or `--agent cursor` for those hosts.
 
-To install from a local checkout, replace `/path/to/kata` with its path:
+To install from a local checkout, replace `/path/to/agentjido-skills` with
+its path:
 
 ```sh
-npx skills add /path/to/kata
+npx skills add /path/to/agentjido-skills
 ```
 
 See [host compatibility](../reference/host-compatibility.md) for alternative

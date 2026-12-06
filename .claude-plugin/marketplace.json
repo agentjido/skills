@@ -4,7 +4,7 @@
   "plugins": [
     {
       "name": "kata",
-      "description": "A work system for useful AI work and guided practice with Jido and Tutor.",
+      "description": "Agent Skills for Elixir development and Jido v3+ agents.",
       "source": "./"
     }
   ]

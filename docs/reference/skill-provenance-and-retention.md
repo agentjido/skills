@@ -1,23 +1,20 @@
-# Jido Work System provenance and retention
+# Skill provenance and retention
 
 Purpose: Record the public skill boundary and the current ownership and source
 location of the internal Jido methods.
 
-Last reviewed: 2026-11-14
+Last reviewed: 2026-12-06
 
 ## Public package
 
-`skills/jido/SKILL.md` and `skills/tutor/SKILL.md` are the two public Agent
-Skills. The nine internal Jido Kata contracts are below
-`skills/jido/references/katas/`. Detailed methods are below
-`skills/jido/references/methods/`. Tutor owns a separate learning result and
-keeps its internal commands and learning content below `skills/tutor/references/`.
+See the [skill index](../../skills/README.md) for the two public Agent
+Skills. Jido covers agents built with the v3+ SDK. Elixir covers Elixir
+development and includes the former standalone design review method.
 
-The detailed method directory names retain their former `kata-*` identifiers
-to keep source history, relative links, license mapping, and migration review
-clear. They are not public commands.
+The [former general-work Jido workflow](../archive/jido-work/workflow.md)
+and its methods are archived with their source notices.
 
-## Internal ownership
+## Historical general-work ownership
 
 | Internal Kata | Retained detailed methods |
 | --- | --- |
@@ -34,9 +31,9 @@ clear. They are not public commands.
 The [attribution register](attribution.md) records adapted sources and required
 license notices. Each notice remains beside its detailed internal method.
 
-## Removed domain methods
+## Historical domain methods
 
-The 1.0 general package does not contain these Elixir-specific methods:
+The earlier general package excluded these Elixir-specific methods:
 
 - Jido SDK build guidance from `kata-build-jido`;
 - Elixir and OTP design review from `kata-ex-design-review`;
@@ -49,9 +46,6 @@ licenses and provenance after an owner decision.
 
 ## Admission rule
 
-Do not add another public Agent Skill package only because a method has a
-distinct name. Keep a separate package when it has a distinct result,
-authority boundary, and consumer, as Tutor does. Add a detailed method below
-Jido when one internal Kata can own its result and authority. Use a separate
-repository when the work needs specialist domain ownership, an independent
-release, or a different installation decision.
+Keep public entry points at `jido` and `elixir`. Put supporting methods
+under the skill that owns the result. Each skill keeps the authority of
+the user's request when it applies a method.

@@ -2,7 +2,7 @@ Code.require_file("release_changelog.exs", __DIR__)
 
 defmodule Kata.ReleaseValidator do
   @root Path.expand("..", __DIR__)
-  @description "A work system for useful AI work and guided practice with Jido and Tutor."
+  @description "Agent Skills for Elixir development and Jido v3+ agents."
   @plugin_schema "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
   @semver ~r/^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
   @identifier ~r/^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -25,34 +25,34 @@ defmodule Kata.ReleaseValidator do
   )
   @release_please_exclude_paths ~w(.github/ docs/ dojo/ scripts/)
   @required_licenses ~w(
-    skills/jido/references/methods/kata-debug/LICENSE-COMPOUND-ENGINEERING
-    skills/jido/references/methods/kata-debug/LICENSE-EVERYTHING-CLAUDE-CODE
-    skills/jido/references/methods/kata-debug/LICENSE-MATT-POCOCK
-    skills/jido/references/methods/kata-idea/LICENSE-COMPOUND-ENGINEERING
-    skills/jido/references/methods/kata-idea/LICENSE-MATT-POCOCK
-    skills/jido/references/methods/kata-idea/LICENSE-PSTACK
-    skills/jido/references/methods/kata-maintain-skill/LICENSE-CURSOR
-    skills/jido/references/methods/kata-plan/LICENSE
-    skills/jido/references/methods/kata-roadmap/LICENSE-MATT-POCOCK
-    skills/jido/references/methods/kata-security/LICENSE-CLOUDFLARE
-    skills/jido/references/methods/kata-shipit/LICENSE-COMPOUND-ENGINEERING
-    skills/jido/references/methods/kata-shipit/LICENSE-SUPERPOWERS
-    skills/jido/references/methods/kata-showme/LICENSE
-    skills/jido/references/methods/kata-technical-writing/LICENSE
-    skills/jido/references/methods/kata-understand/LICENSE-K-DENSE
-    skills/jido/references/methods/kata-understand/LICENSE-PSTACK
-    skills/jido/references/methods/kata-verify/LICENSE-ADDY-OSMANI
-    skills/jido/references/methods/kata-verify/LICENSE-COMPOUND-ENGINEERING
-    skills/jido/references/methods/kata-verify/LICENSE-CURSOR
-    skills/jido/references/methods/kata-verify/LICENSE-EVERYTHING-CLAUDE-CODE
-    skills/jido/references/methods/kata-verify/LICENSE-K-DENSE
-    skills/jido/references/methods/kata-verify/LICENSE-MATT-POCOCK
-    skills/jido/references/methods/kata-verify/LICENSE-PSTACK
-    skills/jido/references/methods/kata-work/LICENSE-CURSOR
-    skills/jido/references/methods/kata-work/LICENSE-PSTACK
-    skills/jido/references/methods/kata-write-skill/LICENSE-COMPOUND-ENGINEERING
-    skills/jido/references/methods/kata-write-skill/LICENSE-MATT-POCOCK
-    skills/jido/references/methods/kata-write-skill/LICENSE-PSTACK
+    docs/archive/jido-work/references/methods/kata-debug/LICENSE-COMPOUND-ENGINEERING
+    docs/archive/jido-work/references/methods/kata-debug/LICENSE-EVERYTHING-CLAUDE-CODE
+    docs/archive/jido-work/references/methods/kata-debug/LICENSE-MATT-POCOCK
+    docs/archive/jido-work/references/methods/kata-idea/LICENSE-COMPOUND-ENGINEERING
+    docs/archive/jido-work/references/methods/kata-idea/LICENSE-MATT-POCOCK
+    docs/archive/jido-work/references/methods/kata-idea/LICENSE-PSTACK
+    docs/archive/jido-work/references/methods/kata-maintain-skill/LICENSE-CURSOR
+    docs/archive/jido-work/references/methods/kata-plan/LICENSE
+    docs/archive/jido-work/references/methods/kata-roadmap/LICENSE-MATT-POCOCK
+    docs/archive/jido-work/references/methods/kata-security/LICENSE-CLOUDFLARE
+    docs/archive/jido-work/references/methods/kata-shipit/LICENSE-COMPOUND-ENGINEERING
+    docs/archive/jido-work/references/methods/kata-shipit/LICENSE-SUPERPOWERS
+    docs/archive/jido-work/references/methods/kata-showme/LICENSE
+    docs/archive/jido-work/references/methods/kata-technical-writing/LICENSE
+    docs/archive/jido-work/references/methods/kata-understand/LICENSE-K-DENSE
+    docs/archive/jido-work/references/methods/kata-understand/LICENSE-PSTACK
+    docs/archive/jido-work/references/methods/kata-verify/LICENSE-ADDY-OSMANI
+    docs/archive/jido-work/references/methods/kata-verify/LICENSE-COMPOUND-ENGINEERING
+    docs/archive/jido-work/references/methods/kata-verify/LICENSE-CURSOR
+    docs/archive/jido-work/references/methods/kata-verify/LICENSE-EVERYTHING-CLAUDE-CODE
+    docs/archive/jido-work/references/methods/kata-verify/LICENSE-K-DENSE
+    docs/archive/jido-work/references/methods/kata-verify/LICENSE-MATT-POCOCK
+    docs/archive/jido-work/references/methods/kata-verify/LICENSE-PSTACK
+    docs/archive/jido-work/references/methods/kata-work/LICENSE-CURSOR
+    docs/archive/jido-work/references/methods/kata-work/LICENSE-PSTACK
+    docs/archive/jido-work/references/methods/kata-write-skill/LICENSE-COMPOUND-ENGINEERING
+    docs/archive/jido-work/references/methods/kata-write-skill/LICENSE-MATT-POCOCK
+    docs/archive/jido-work/references/methods/kata-write-skill/LICENSE-PSTACK
   )
 
   def run(args) do
@@ -222,13 +222,17 @@ defmodule Kata.ReleaseValidator do
 
     expected =
       [
-        Path.join(@root, "skills/jido/SKILL.md"),
-        Path.join(@root, "skills/tutor/SKILL.md")
+        Path.join(@root, "skills/elixir/SKILL.md"),
+        Path.join(@root, "skills/jido/SKILL.md")
       ]
       |> Enum.sort()
 
     errors =
-      require(errors, skill_files == expected, "jido and tutor must be the active skill packages")
+      require(
+        errors,
+        skill_files == expected,
+        "elixir and jido must be the only active skill packages"
+      )
 
     Enum.reduce(skill_files, errors, fn path, acc ->
       case validate_skill(path) do
@@ -245,8 +249,8 @@ defmodule Kata.ReleaseValidator do
       require(
         errors,
         Enum.map(paths, &Path.basename/1) |> Enum.sort() ==
-          ["README.md", "catalog.exs", "jido", "tutor"],
-        "skills/: public package surface must contain only jido, tutor, and package guides"
+          ["README.md", "catalog.exs", "elixir", "jido"],
+        "skills/: public package surface must contain only the approved packages and guides"
       )
 
     Enum.reduce(paths, errors, fn path, acc ->
@@ -384,7 +388,15 @@ defmodule Kata.ReleaseValidator do
       |> Enum.filter(&File.regular?/1)
 
     patterns =
-      ~w(docs/*.md docs/guides/**/*.md docs/reference/**/*.md skills/*/SKILL.md skills/*/README.md skills/jido/**/*.md)
+      ~w(
+        docs/*.md
+        docs/guides/**/*.md
+        docs/reference/**/*.md
+        skills/*/SKILL.md
+        skills/*/README.md
+        skills/elixir/**/*.md
+        skills/jido/**/*.md
+      )
 
     (root_files ++ Enum.flat_map(patterns, &Path.wildcard(Path.join(@root, &1))))
     |> Enum.uniq()
