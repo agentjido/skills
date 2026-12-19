@@ -3,6 +3,7 @@
 Use the [counter](../examples/counter/README.md) for the three definition
 forms and [ticket triage](../examples/triage/README.md) for a Flow that returns
 a reply. Both examples use Jido `3.0.0-beta.3`.
+For a Phoenix host, see [Phoenix and Jidoka](phoenix.md).
 
 ## Run a turn on a value
 
@@ -38,6 +39,38 @@ failed pre-commit Turn leaves committed state unchanged. If an effect fails
 after commit, check how that failure is observed and how the application
 retries it. Use the [system design options](composition.md) if the check
 requires recovery or a persistent store.
+
+If only one run per Agent can execute at a time, use the same admission path
+for scheduled and manual runs. Report acceptance after the runtime admits
+the request. In a test, hold a scheduled run open and check how the manual
+trigger reports that the Agent is busy.
+
+## Check saved runs and published results
+
+Keep the Agent ID stable when the runtime uses it to look up saved runs.
+Check how the installed runtime binds that ID to a definition or module before
+you rename the module. Check whether the runtime supports the rename. Verify
+startup with an empty store and with existing run history. Read the old runs
+after restart.
+
+When a UI shows saved runs, read them through the runtime's public read API.
+On connect, subscribe from the process that will receive the notification.
+Then read the current list. Use a notification sent after a successful save
+to read the list again. On reconnect, subscribe and read the saved list again.
+Check the UI while the Agent is stopped, after a new save, and after reconnect.
+Check that a failed save leaves the list unchanged and sends no save notification.
+
+Authorize private run reads and subscriptions in the host application. If the
+application publishes results, read the published records for the public UI.
+Check that a saved run becomes public only after it passes the host's
+publication rules.
+
+For Jidoka headless runs with a `:result` callback, force publication to
+fail after the runtime saves the outcome. Restart the runtime and replay
+the same Signal. Check that it returns the saved result without a new
+context lookup and calls the publication callback again. Key the publication
+receipt by a stable run identity and verify that repeated callbacks write
+one result.
 
 ## Find the failed stage
 

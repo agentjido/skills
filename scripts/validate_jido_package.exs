@@ -41,6 +41,7 @@ defmodule Jido.PackageValidator do
       references/signals.md
       references/flows.md
       references/author.md
+      references/phoenix.md
       references/run.md
       references/composition.md
       references/packages.md

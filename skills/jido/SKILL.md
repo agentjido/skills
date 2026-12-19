@@ -1,6 +1,6 @@
 ---
 name: jido
-description: "Build, run, test, and maintain agents and systems with Jido v3 or later in Elixir. Use for agent definitions in DSL, Map, or JSON, Actions, Signals, Flows, supervised execution, and local installation checks with Jido doctor."
+description: "Build, run, test, and maintain Jido v3+ agents in Elixir. Use for DSL, Map, or JSON definitions, Actions, Signals, Flows, supervised execution, integration with Phoenix or embedded Jidoka, and Jido doctor checks."
 metadata:
   version: "0.8.0"
   schema: kata.skill/v1
@@ -42,6 +42,8 @@ cannot run.
 
 1. Identify the Mix application, Elixir and OTP versions, installed or locked
    Jido version, and project rules. Use the target version's source and docs.
+   For an embedded agent, check the host's lockfile and the code that submits
+   the Turn.
    The bundled examples use consolidated Jido `3.0.0-beta.3`. For a v2
    installation, report the version and identify any upgrade as separate work.
 2. Identify who sends the input, what state changes, what result the caller
@@ -55,10 +57,11 @@ cannot run.
 | Perform one unit of work with a checked input and output | [Actions](references/actions.md) |
 | Describe input, route messages, or choose how to deliver them | [Signals and routes](references/signals.md) |
 | Connect work in one Turn with steps, branches, or collections | [Flows](references/flows.md) |
-| Define an agent in DSL, Elixir Map, or JSON | [Agent definitions](references/author.md) |
-| Run a Turn, supervise an agent, or check an effect | [Execution and checks](references/run.md) |
+| Define an agent in DSL, Elixir Map, or JSON, or adopt a stored definition in code | [Agent definitions](references/author.md) |
+| Build or migrate a Phoenix app with core Jido or embedded Jidoka | [Phoenix and Jidoka](references/phoenix.md) |
+| Run a Turn, supervise an agent, check an effect, or read saved runs | [Execution and checks](references/run.md) |
 | Share behavior, connect agents, recover work, or use a model | [System design options](references/composition.md) |
-| Add a capability from a separate package | [Package index](references/packages.md) |
+| Add a capability from a separate package or connect to an external service | [Package index](references/packages.md) |
 
 ## Write
 
@@ -72,8 +75,9 @@ external calls, and deployment within the authority of the request.
 
 Read [Execution and checks](references/run.md). Verify a Turn on an agent
 value first. Add a supervised check when the goal depends on commit,
-delivery, or lifecycle. Use the [counter](examples/counter/README.md) for
-the three definition forms and [ticket triage](examples/triage/README.md)
+delivery, or lifecycle. When a host submits the Turn, use local fixtures to
+test through the host entry point. Use the [counter](examples/counter/README.md)
+for the three definition forms and [ticket triage](examples/triage/README.md)
 for a Signal that runs a Flow, changes state, and returns a reply.
 
 Fix failures caused by the change and repeat the affected checks. Report

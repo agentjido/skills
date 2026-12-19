@@ -13,11 +13,24 @@ the target version's source and docs for API differences.
 
 Declare the required state and defaults. Specify which Signal type calls which
 Action or Flow. Give Action inputs explicit schemas and preserve the state
-contract when projecting results. For JSON, register the schema and every
-referenced target under a stable ID and version. Resolve only through the
-catalog the host provides. Apply host policy before loading or running an
-external document.
+contract when projecting results.
 
 A definition has no instance ID or live state. Instantiate it in a separate
 step. Use the application's persistence boundary when the goal is to
 restore live state after a restart.
+
+## Check a stored definition
+
+A host can store a definition from code as a reference document. Register
+the schema and each referenced target under a stable ID and version in the
+host's trusted catalog. Include any Plugin options that the codec stores as
+references. Apply host policy before loading or running an external document.
+Check that the host can save the definition to an empty store and load it
+again after restart.
+
+For a Jidoka host that supports adoption through `agents/0`, keep the
+stored Agent ID and use an equivalent executable definition in code.
+Test with a copy of the stored definition and run history. Start the
+declaring supervisor and verify the new owned revision, the original
+Agent Address, and old run access. Check that a conflicting definition
+or a different code owner fails startup before you migrate production data.

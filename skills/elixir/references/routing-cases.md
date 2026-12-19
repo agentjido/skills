@@ -5,7 +5,7 @@ Check these cases against [the registry](registry.md) and
 
 | Request | Route and expected behavior |
 | --- | --- |
-| `$elixir help` | Show the three starter requests and the advanced help hint. End after the menu. |
+| `$elixir help` | Show the four starter requests and the advanced help hint. End after the menu. |
 | `$elixir help advanced` | Show the complete method list and named selection syntax. End after the menu. |
 | `$elixir` after a request to test Billing | Use the Billing goal. With no clear goal, ask for one. |
 | `$elixir show me where to start in this repo` | Understand Project. Show a source-backed project map and a safe first check. |
@@ -22,6 +22,10 @@ Check these cases against [the registry](registry.md) and
 | `$elixir tell me whether project guidance is current` | Setup, read-only. Report the existing state and any proposed changes. |
 | `$elixir find dead code in Billing` | Dead Code, read-only. Check dynamic and public callers before reaching a conclusion. |
 | `$elixir review this worker's supervision and restart behavior` | Design Review, read-only. Check relevant runtime contracts and evidence. |
+| `$elixir assess this project’s quality` | Quality, read-only. Report evidence by area, risks, unknowns, costs and next checks. |
+| `$elixir use quality to plan stricter CI` | Quality. Stage checks against the baseline. Preserve thresholds. Make no edits. |
+| `$elixir which obligations have passing tests?` | Quality, contracts procedure. Separate alignment from test results. |
+| `$elixir can we ship this Hex library?` | Verify, release readiness. Check package and consumer evidence. Do not publish. |
 | `$elixir explain this configured typespec warning` | Quality, read-only. Trace the warning to source and tool configuration. |
 | `$elixir add a property test for the encoder` | Property Tests. Check the stated property with generated inputs and verify the result. |
 | `$elixir set up Lynx for a Lean proof` | Lean Proofs. Use the formal verification procedure and the request's dependency limits. |

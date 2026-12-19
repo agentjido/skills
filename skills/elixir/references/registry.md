@@ -5,6 +5,7 @@
 Give the user this menu for exact `$elixir help`. End after the menu.
 
 - **Understand a project** — `$elixir show me where to start in this repo`
+- **Assess quality** — `$elixir assess this project’s quality`
 - **Change and test code** — `$elixir fix this failing test and explain why it failed`
 - **Set up project guidance** — `$elixir set up this project for AI-assisted Elixir work`
 
@@ -25,7 +26,7 @@ after the menu.
 | [`setup`](methods/setup/method.md) | An assessment, configuration, installation, or refresh of project guidance for agents. | `$elixir set up this project for AI-assisted Elixir work` |
 | [`design-review`](design-review/method.md) | Evidence about boundaries, contracts, OTP ownership, or design choices. | `$elixir review this worker's supervision and restart behavior` |
 | [`dead-code`](dead-code.md) | Evidence of unreachable code or an authorized removal. | `$elixir find dead code in Billing` |
-| [`quality`](quality-checks.md) | A baseline or a fix for warnings, typespecs, or configured static checks. | `$elixir explain the typespec warning in Billing` |
+| [`quality`](quality-checks.md) | A read-only assessment, an adoption plan, or a specific check or fix. | `$elixir what should we check before merging?` |
 | [`property-tests`](property-and-fuzz.md) | A property, generated inputs, or a fuzz test. | `$elixir add a round-trip property test for the encoder` |
 | [`lean-proofs`](lean-proofs.md) | Lynx setup or a Lean proof of an Elixir property. | `$elixir prove that this reducer preserves the balance invariant with Lynx` |
 
@@ -36,7 +37,11 @@ after the menu.
    target from context if they are clear. When the name identifies a
    package in the project, route the result with that package's guidance.
    For an unknown method name, report it and point to advanced help.
-2. For other requests, match the result to the most specific method. A
+2. Use Quality for project health and check selection. For “which promises
+   have tests?”, use its [contracts procedure](quality-checks.md#contracts).
+   For “can we ship?”, use [release readiness](verify.md#release-readiness).
+   Both are read-only unless the request grants more authority.
+   For other requests, match the result to the most specific method. A
    failing test calls for Debug. Raising coverage calls for Coverage.
    Creating a plain Mix project follows the normal Elixir loop. Setting up
    guidance for agents calls for Setup. Use the normal loop when it is

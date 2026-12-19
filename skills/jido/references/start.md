@@ -1,5 +1,8 @@
 # Start a Jido project
 
+For a Phoenix application, use [Phoenix and Jidoka](phoenix.md). Start from
+the existing host app or generate a Phoenix app when the request calls for one.
+
 1. Identify one input, expected result, and any state that must survive a
    request. Use [the system guide](system.md) to choose the first primitive.
 2. Use the Elixir and OTP versions supported by the selected Jido release.

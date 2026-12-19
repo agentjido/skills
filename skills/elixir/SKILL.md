@@ -1,6 +1,6 @@
 ---
 name: elixir
-description: "Understand, write, test, and maintain Elixir code. Start with a plain-language goal for project orientation, debugging, test coverage, optional Usage Rules setup, OTP design, or package work. Accepts read-only requests."
+description: "Understand, write, test, and maintain Elixir code. Start with a plain-language goal for project orientation, read-only quality assessment, release readiness, contracts, debugging, test coverage, optional Usage Rules setup, OTP design, or package work. Accepts read-only requests."
 metadata:
   version: "0.8.0"
   kata-argument-hint: "[goal]"
@@ -28,7 +28,9 @@ the evidence and any check that remains open.
   and stops. Exact `$elixir help advanced` shows
   [the full method list](references/registry.md#elixir-help-advanced) and stops.
 - Use the [registry](references/registry.md) to select a named method or match
-  a plain-language goal. If no specialist fits, use the loop below directly.
+  a plain-language goal. For “assess this project’s quality”, use the
+  [read-only assessment](references/quality-checks.md#assess-project-quality).
+  If no specialist fits, use the loop below directly.
 
 Use plain language when experience is unknown. Explain an Elixir term when
 it first matters to the task. For a developer who asks to learn, show a small
